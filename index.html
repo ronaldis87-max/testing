@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>Money Manager</h1>
+            <p class="subtitle">Track your income and expenses</p>
+        </header>
+
+        <!-- Dashboard Summary Cards -->
+        <section class="dashboard">
+            <div class="card card-balance">
+                <h3>Balance</h3>
+                <p class="amount" id="balance">$0.00</p>
+            </div>
+            <div class="card card-income">
+                <h3>Income</h3>
+                <p class="amount" id="total-income">$0.00</p>
+            </div>
+            <div class="card card-expense">
+                <h3>Expenses</h3>
+                <p class="amount" id="total-expenses">$0.00</p>
+            </div>
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="form-section">
+            <h2>Add Transaction</h2>
+            <form id="transaction-form">
+                <!-- Type: Income or Expense -->
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-toggle">
+                        <button type="button" class="toggle-btn active" data-type="income">Income</button>
+                        <button type="button" class="toggle-btn" data-type="expense">Expense</button>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g. Salary, Groceries" required>
+                </div>
+
+                <!-- Amount -->
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <!-- Options change based on income/expense toggle -->
+                    </select>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-btn">Add Income</button>
+            </form>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="filter-section">
+            <h2>Transaction History</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="income">Income</button>
+                <button class="filter-btn" data-filter="expense">Expenses</button>
+            </div>
+        </section>
+
+        <!-- Transaction List -->
+        <section class="transaction-list" id="transaction-list">
+            <p class="empty-message" id="empty-message">No transactions yet. Add one above!</p>
+        </section>
+
+        <!-- Budget Section -->
+        <section class="budget-section">
+            <h2>Monthly Budget</h2>
+            <div class="budget-form">
+                <input type="number" id="budget-amount" placeholder="Set monthly budget" min="0" step="0.01">
+                <button class="btn-budget" id="set-budget-btn">Set Budget</button>
+            </div>
+            <div class="budget-bar-container" id="budget-display" style="display: none;">
+                <div class="budget-info">
+                    <span id="budget-spent">$0.00</span> of <span id="budget-limit">$0.00</span>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-fill" id="budget-bar-fill"></div>
+                </div>
+                <p class="budget-remaining" id="budget-remaining"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
